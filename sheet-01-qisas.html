@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection Sheet #1 — Qisas & Restorative Justice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #1F2421;
+      --muted: #5C635E;
+      --primary: #1E3A2F;
+      --accent: #B08D57;
+      --border: #E5E0D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      line-height: 1.75;
+      padding: 24px 16px 72px;
+    }
+    .container { max-width: 840px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn:hover { background: #F3EFE8; }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    header { text-align: center; margin-bottom: 32px; }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.2rem);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .quiet-note {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bilingual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    body.mode-en .bilingual { grid-template-columns: 1fr; }
+    body.mode-bn .bilingual { grid-template-columns: 1fr; }
+    body.mode-en .lang-bn { display: none; }
+    body.mode-bn .lang-en { display: none; }
+    .lang-bn { font-family: 'Noto Sans Bengali', sans-serif; }
+    .arabic-box {
+      direction: rtl;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 2.2;
+      color: var(--primary);
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
+    }
+    .verse-ref {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+    .questions ol { padding-left: 20px; }
+    .questions li { margin-bottom: 14px; }
+    .bn-sub { display: block; color: var(--muted); font-family: 'Noto Sans Bengali', sans-serif; margin-top: 4px; font-size: 0.96rem; }
+    .ref-list { list-style: none; display: grid; gap: 10px; }
+    .ref-list a {
+      display: block;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      background: #FAF8F5;
+    }
+    .ref-list a:hover { border-color: var(--accent); background: #F3EFE8; }
+    .ref-list span { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 700px) {
+      .bilingual { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar { display: none; }
+      section { border: none; padding: 14px 0; break-inside: avoid; }
+      .arabic-box { background: #FAF8F5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="index.html" class="back-link">← Back to All Reflection Sheets</a>
+      <div class="controls">
+        <button class="btn active" id="btn-both" onclick="setMode('both')">Both</button>
+        <button class="btn" id="btn-en" onclick="setMode('en')">English</button>
+        <button class="btn" id="btn-bn" onclick="setMode('bn')">বাংলা</button>
+        <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="eyebrow">Reflection Sheet #1 · Printable &amp; Digital Reference Edition</div>
+      <h1>When a Life Is Taken — Who Deserves Justice?</h1>
+      <p class="quiet-note">
+        This page is meant to be read slowly and discussed with someone you trust. You don’t have to take any claim here at face value—every verse and historical shift below has a direct reference link at the bottom so you can verify it yourself.
+      </p>
+    </header>
+
+    <section>
+      <h2>1. What We See Today | আমরা আজ যা দেখি</h2>
+      <div class="bilingual">
+        <div class="lang-en">
+          <p>Today, when someone commits a murder, the case is titled <em>"The State vs. The Accused."</em> The offender is placed in a prison funded by taxpayers, often for decades. The victim’s family has little say in the outcome and typically receives no direct financial support from the offender—even if they lost their main provider. We accept this as completely normal.</p>
+        </div>
+        <div class="lang-bn">
+          <p>আজ যখন কোনো হত্যাকাণ্ড ঘটে, তখন মামলাটির নাম হয় <em>"রাষ্ট্র বনাম আসামি"</em>। অপরাধীকে জনগণের টাকায় পরিচালিত জেলে বছরের পর বছর আটকে রাখা হয়। এতে ভুক্তভোগী পরিবারের কোনো সরাসরি সিদ্ধান্ত নেওয়ার সুযোগ থাকে না এবং পরিবারের একমাত্র উপার্জনক্ষম ব্যক্তিকে হারালেও তারা অপরাধীর কাছ থেকে সাধারণত কোনো আর্থিক ক্ষতিপূরণ পায় না। আমরা এটিকে একদম স্বাভাবিক বলে মেনে নিয়েছি।</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. The Law of Allah (Complete Verse) | আল্লাহর বিধান (সম্পূর্ণ আয়াত)</h2>
+      <div class="verse-ref">Surah Al-Baqarah (2:178–179) · সূরা আল-বাকারা (২:১৭৮–১৭৯)</div>
+      <div class="arabic-box">
+        يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الْقِصَاصُ فِي الْقَتْلَى ۖ الْحُرُّ بِالْحُرِّ وَالْعَبْدُ بِالْعَبْدِ وَالْأُنثَىٰ بِالْأُنثَىٰ ۚ فَمَنْ عُفِيَ لَهُ مِنْ أَخِيهِ شَيْءٌ فَاتِّبَاعٌ بِالْمَعْرُوفِ وَأَدَاءٌ إِلَيْهِ بِإِحْسَانٍ ۗ ذَٰلِكَ تَخْفِيفٌ مِّن رَّبِّكُمْ وَرَحْمَةٌ ۗ فَمَنِ اعْتَدَىٰ بَعْدَ ذَٰلِكَ فَلَهُ عَذَابٌ أَلِيمٌ ۝ وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ يَا أُولِي الْأَلْبَابِ لَعَلَّكُمْ تَتَّقُونَ
+      </div>
+      <div class="bilingual">
+        <div class="lang-en">
+          <p><strong>2:178:</strong> "O you who have believed, prescribed for you is legal retribution (<em>Qisas</em>) for those murdered—the free for the free, the slave for the slave, and the female for the female. But whoever overlooks from his brother [i.e., the killer] anything, then there should be a suitable follow-up and payment to him [i.e., the deceased’s relative] with good conduct. This is an alleviation from your Lord and a mercy. But whoever transgresses after that will have a painful punishment."</p>
+          <p style="margin-top:10px;"><strong>2:179:</strong> "And there is for you in legal retribution [saving of] life, O you [people] of understanding, that you may become righteous."</p>
+        </div>
+        <div class="lang-bn">
+          <p><strong>২:১৭৮:</strong> "হে ঈমানদারগণ! তোমাদের জন্য নিহতদের ব্যাপারে কিসাসের (সমান প্রতিশোধের) বিধান ফরজ করা হয়েছে—স্বাধীন ব্যক্তির বদলে স্বাধীন ব্যক্তি, দাসের বদলে দাস এবং নারীর বদলে নারী। অতঃপর তার ভাইয়ের (অর্থাৎ নিহতের পরিবারের) পক্ষ থেকে যদি তাকে (হত্যাকারীকে) কিছু ক্ষমা করে দেওয়া হয়, তবে ন্যায়সংগতভাবে তার অনুসরণ করা (অর্থাৎ ক্ষতিপূরণ/দিয়াত চাওয়া) এবং উত্তম আচরণের সাথে তা পরিশোধ করা উচিত। এটি তোমাদের রবের পক্ষ থেকে এক সহজকরণ ও রহমত (দয়া)। এরপরও যে সীমালঙ্ঘন করবে, তার জন্য রয়েছে যন্ত্রণাদায়ক শাস্তি।"</p>
+          <p style="margin-top:10px;"><strong>২:১৭৯:</strong> "হে বুদ্ধিমানগণ! কিসাসের মধ্যেই তোমাদের জন্য রয়েছে জীবন, যাতে তোমরা তাকওয়া (আল্লাহভীতি ও সংযম) অর্জন করতে পারো।"</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. How We Drifted | আমরা কীভাবে সরে এলাম</h2>
+      <div class="bilingual">
+        <div class="lang-en">
+          <p>For centuries—across both Islamic societies and early Europe—murder was treated mainly as a wrong against <strong>the victim’s family</strong>, resolved through equal justice, compensation (<em>Diyyah</em> / <em>Wergild</em>), or forgiveness. In medieval Europe, kings centralized power under concepts like <em>"the King’s Peace,"</em> reframing crime as an offense against the crown/state rather than the family. Later, European colonial powers exported these state-centered penal codes worldwide—for example, in Bengal and South Asia, the British replaced Mughal/Islamic criminal law with the <strong>Indian Penal Code of 1860</strong>, which remains the foundation of law in Bangladesh, India, and Pakistan today.</p>
+        </div>
+        <div class="lang-bn">
+          <p>শত শত বছর ধরে—ইসলামী সমাজ এবং প্রাচীন ইউরোপ উভয় স্থানেই—হত্যাকে মূলত <strong>ভুক্তভোগী পরিবারের</strong> বিরুদ্ধে অপরাধ হিসেবে দেখা হতো, যা সমান বিচার, ক্ষতিপূরণ (<em>দিয়াত</em>) অথবা ক্ষমার মাধ্যমে সমাধান করা হতো। মধ্যযুগে ইউরোপে রাজারা <em>"রাজার শান্তি" (King's Peace)</em> ধারণার মাধ্যমে ক্ষমতা কেন্দ্রীভূত করলে অপরাধকে পরিবারের বদলে রাষ্ট্রের বিরুদ্ধে অপরাধ হিসেবে দেখা শুরু হয়। পরবর্তীতে ইউরোপীয় উপনিবেশবাদীরা এই আইন বিশ্বজুড়ে ছড়িয়ে দেয়—যেমন বাংলা ও দক্ষিণ এশিয়ায় ব্রিটিশরা মুঘল/ইসলামী ফৌজদারি আইন বাতিল করে <strong>১৮৬০ সালের দণ্ডবিধি (Penal Code)</strong> চালু করে, যা আজও বাংলাদেশ, ভারত ও পাকিস্তানের মূল আইন হিসেবে প্রচলিত।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="questions">
+      <h2>4. Two Questions for Reflection | ভাবনার জন্য দুটি প্রশ্ন</h2>
+      <ol>
+        <li>
+          If a family loses their only provider, does locking the offender away for 25 years actually heal their loss—or does it only satisfy the state?
+          <span class="bn-sub">একটি পরিবার যদি তাদের একমাত্র উপার্জনক্ষম ব্যক্তিকে হারায়, তবে অপরাধীকে ২৫ বছর জেলে রাখলে কি তাদের ক্ষতি আসলেই পূরণ হয়—নাকি শুধু রাষ্ট্রের নিয়ম পালন হয়?</span>
+        </li>
+        <li>
+          Why does the Quran say <em>"in Qisas there is life"</em> when modern thinking often assumes strict retribution is harsh?
+          <span class="bn-sub">আধুনিক চিন্তাভাবনায় যেখানে কিসাসকে কঠোর মনে করা হয়, সেখানে কুরআন কেন বলছে "কিসাসের মধ্যেই তোমাদের জন্য রয়েছে জীবন"?</span>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>5. Verify for Yourself (References &amp; Links) | নিজেই যাচাই করুন (তথ্যসূত্র)</h2>
+      <ul class="ref-list">
+        <li>
+          <a href="https://quran.com/2/178-179" target="_blank" rel="noopener">
+            Quran.com — Surah Al-Baqarah 2:178–179
+            <span>Read the complete Arabic, translations, Tafsir, and audio recitation.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/qisas" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — Qisas
+            <span>Overview of Islamic criminal law regarding retribution (Qisas) and compensation (Diyyah).</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/kings-peace" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — King's Peace
+            <span>How crimes shifted from wrongs against families to offenses against the crown/state.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/Indian-Penal-Code" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — Indian Penal Code (1860)
+            <span>How British colonial law replaced Mughal/Islamic criminal law in South Asia.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/prison" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — Prison
+            <span>History of modern long-term imprisonment replacing restorative accountability.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="index.html" class="back-link">← Back to All Reflection Sheets</a>
+      <p style="margin-top: 10px;">Read slowly. Share quietly.</p>
+    </footer>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      document.body.classList.remove('mode-en', 'mode-bn');
+      if (mode === 'en') document.body.classList.add('mode-en');
+      if (mode === 'bn') document.body.classList.add('mode-bn');
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
+      document.getElementById('btn-bn').classList.toggle('active', mode === 'bn');
+    }
+  </script>
+</body>
+</html>
