@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection Sheets — Quranic Law & Modern Justice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --text: #1F2421;
+      --muted: #5C635E;
+      --primary: #1E3A2F;
+      --accent: #B08D57;
+      --border: #E5E0D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      line-height: 1.7;
+      padding: 40px 20px 80px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      text-align: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      color: var(--primary);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+    .bn { font-family: 'Noto Sans Bengali', sans-serif; display: block; margin-top: 6px; font-size: 0.95rem; color: var(--muted); }
+    .sheet-list { display: flex; flex-direction: column; gap: 18px; }
+    .sheet-card {
+      display: block;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 22px 24px;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sheet-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(30, 58, 47, 0.08);
+    }
+    .sheet-card.coming-soon {
+      border-left-color: var(--border);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .badge {
+      background: #F3EFE8;
+      color: var(--primary);
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+    }
+    .sheet-card.coming-soon .badge { background: #EFECE6; color: var(--muted); }
+    .sheet-title {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .sheet-desc { font-size: 0.94rem; color: var(--muted); }
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Pause &amp; Reflect Library</div>
+      <h1>Reflection Sheets: Quranic Law &amp; Modern Justice</h1>
+      <p class="subtitle">
+        A quiet, ad-free space for slow reading, verification, and honest conversation—comparing the laws we normalize today with what Allah revealed.
+        <span class="bn">আজকের প্রচলিত আইন ও আল্লাহর বিধানের তুলনা করে ধীরেসুস্থে ভাবা, যাচাই করা ও আলোচনার একটি নিরিবিলি সংগ্রহশালা।</span>
+      </p>
+    </header>
+
+    <main class="sheet-list">
+      <a href="sheet-01-qisas.html" class="sheet-card">
+        <div class="sheet-meta">
+          <span>Reflection Sheet #1</span>
+          <span class="badge">Available</span>
+        </div>
+        <div class="sheet-title">When a Life Is Taken — Who Deserves Justice? (Qisas)</div>
+        <p class="sheet-desc">Surah Al-Baqarah 2:178–179 · Complete Arabic, English &amp; simple Bangla with historical verification links.</p>
+      </a>
+
+      <div class="sheet-card coming-soon">
+        <div class="sheet-meta">
+          <span>Reflection Sheet #2</span>
+          <span class="badge">Coming Soon</span>
+        </div>
+        <div class="sheet-title">Wealth, Debt &amp; Interest (Riba)</div>
+        <p class="sheet-desc">Comparing modern debt-based banking with Quranic asset-backed trade and shared risk.</p>
+      </div>
+
+      <div class="sheet-card coming-soon">
+        <div class="sheet-meta">
+          <span>Reflection Sheet #3</span>
+          <span class="badge">Coming Soon</span>
+        </div>
+        <div class="sheet-title">Family Trust &amp; Inheritance (Mawarith)</div>
+        <p class="sheet-desc">Comparing modern testamentary freedom with Quranic fixed shares protecting vulnerable kin.</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>No ads. No algorithms. Read slowly, verify the sources, and share quietly with someone you trust.</p>
+    </footer>
+  </div>
+</body>
+</html>
