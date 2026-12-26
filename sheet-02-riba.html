@@ -58,6 +58,7 @@
     .btn:hover { background: #F3EFE8; }
     .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-sm { padding: 4px 10px; font-size: 0.78rem; }
     header { text-align: center; margin-bottom: 30px; }
     .eyebrow {
       font-size: 0.78rem;
@@ -121,10 +122,10 @@
     .stage-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .verse-ref {
       font-size: 0.86rem;
@@ -134,7 +135,7 @@
     }
     .stage-card.mercy .verse-ref { color: var(--primary); }
     .verse-link {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--primary);
       text-decoration: none;
       font-weight: 500;
@@ -192,13 +193,57 @@
       font-size: 0.88rem;
       color: var(--muted);
     }
+    /* In-Page Reference Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 36, 33, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px 26px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .modal-title {
+      font-family: 'Lora', serif;
+      color: var(--primary);
+      font-size: 1.15rem;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal-body { font-size: 0.95rem; color: var(--text); margin-bottom: 16px; }
+    .modal-bn { font-family: 'Noto Sans Bengali', sans-serif; color: var(--muted); margin-top: 8px; font-size: 0.93rem; }
     @media (max-width: 700px) {
       .bilingual { grid-template-columns: 1fr; gap: 14px; }
       section { padding: 20px 18px; }
     }
     @media print {
       body { background: #fff; padding: 0; font-size: 11pt; }
-      .topbar { display: none; }
+      .topbar, .btn-sm, .modal-overlay { display: none !important; }
       section { border: none; padding: 10px 0; margin-bottom: 12px; break-inside: avoid; }
       .stage-card, .example-box, .small-step { background: #FAF8F5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -212,6 +257,7 @@
         <button class="btn active" id="btn-both" onclick="setMode('both')">Both</button>
         <button class="btn" id="btn-en" onclick="setMode('en')">English</button>
         <button class="btn" id="btn-bn" onclick="setMode('bn')">বাংলা</button>
+        <button class="btn" id="btn-share" onclick="copyShareLink()">Copy Link</button>
         <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
       </div>
     </div>
@@ -247,7 +293,7 @@
       <div class="stage-card">
         <div class="stage-header">
           <span class="verse-ref">Stage 1 · Surah Ar-Rum (30:39) — Spiritual Reality</span>
-          <a href="https://quran.com/30/39" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+          <button class="btn btn-sm" onclick="openRef('30:39')">View Reference</button>
         </div>
         <div class="bilingual">
           <div class="lang-en"><p>Wealth lent to grow at others’ expense brings no true increase with Allah; sincere charity multiplies far beyond its face value.</p></div>
@@ -258,7 +304,7 @@
       <div class="stage-card">
         <div class="stage-header">
           <span class="verse-ref">Stage 2 · Surah An-Nisa (4:161) — Historical Warning</span>
-          <a href="https://quran.com/4/161" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+          <button class="btn btn-sm" onclick="openRef('4:161')">View Reference</button>
         </div>
         <div class="bilingual">
           <div class="lang-en"><p>Earlier nations were also strictly forbidden from taking interest and consuming wealth unjustly—this is a timeless moral law, not a new rule.</p></div>
@@ -269,7 +315,7 @@
       <div class="stage-card">
         <div class="stage-header">
           <span class="verse-ref">Stage 3 · Surah Ali ‘Imran (3:130) — Stopping Compounding Harm</span>
-          <a href="https://quran.com/3/130" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+          <button class="btn btn-sm" onclick="openRef('3:130')">View Reference</button>
         </div>
         <div class="bilingual">
           <div class="lang-en"><p>A direct command to stop consuming interest that doubles and multiplies—protecting struggling borrowers from endless debt spirals.</p></div>
@@ -280,7 +326,7 @@
       <div class="stage-card">
         <div class="stage-header">
           <span class="verse-ref">Stage 4 · Surah Al-Baqarah (2:275–279) — The Final Ruling</span>
-          <a href="https://quran.com/2/275-279" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+          <button class="btn btn-sm" onclick="openRef('2:275-279')">View Reference</button>
         </div>
         <div class="bilingual">
           <div class="lang-en"><p>Real trade is permitted while interest is strictly forbidden. Remaining interest claims must be dropped so lenders take back only their principal—neither wronging nor being wronged.</p></div>
@@ -291,7 +337,7 @@
       <div class="stage-card mercy">
         <div class="stage-header">
           <span class="verse-ref">The Mercy Principle · Surah Al-Baqarah (2:280)</span>
-          <a href="https://quran.com/2/280" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+          <button class="btn btn-sm" onclick="openRef('2:280')">View Reference</button>
         </div>
         <div class="bilingual">
           <div class="lang-en"><p>If a debtor is in real hardship, grant them extra time until things ease—and forgiving the debt as charity is even better.</p></div>
@@ -370,56 +416,4 @@
 
     <!-- 6. VERIFY FOR YOURSELF -->
     <section>
-      <h2>6. Verify for Yourself (References &amp; Links) | নিজেই যাচাই করুন</h2>
-      <ul class="ref-list">
-        <li>
-          <a href="https://quran.com/2/275-279" target="_blank" rel="noopener">
-            Quran.com — Surah Al-Baqarah 2:275–279 &amp; 2:280
-            <span>Complete Arabic, translations, Tafsir, and audio recitation.</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.britannica.com/topic/riba" target="_blank" rel="noopener">
-            Encyclopaedia Britannica — Riba
-            <span>Overview of the prohibition of interest in Islamic law and economics.</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.britannica.com/topic/usury" target="_blank" rel="noopener">
-            Encyclopaedia Britannica — Usury (Historical Overview)
-            <span>How ancient traditions and medieval Europe prohibited interest before modern banking.</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.britannica.com/topic/Islamic-banking" target="_blank" rel="noopener">
-            Encyclopaedia Britannica — Islamic Banking &amp; Finance
-            <span>Modern overview of profit-and-loss sharing and asset-backed alternatives.</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/watch?v=rRAcU48y04k" target="_blank" rel="noopener">
-            Lecture — The Prohibition of Riba (Interest) by Sh Imran Hosein
-            <span>Detailed explanation distinguishing genuine trade (Bay‘) from Riba and modern currency.</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <footer>
-      <a href="index.html" class="back-link">← Back to All Reflection Sheets</a>
-      <p style="margin-top: 10px;">Read slowly. Verify the sources. Share quietly.</p>
-    </footer>
-  </div>
-
-  <script>
-    function setMode(mode) {
-      document.body.classList.remove('mode-en', 'mode-bn');
-      if (mode === 'en') document.body.classList.add('mode-en');
-      if (mode === 'bn') document.body.classList.add('mode-bn');
-      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
-      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
-      document.getElementById('btn-bn').classList.toggle('active', mode === 'bn');
-    }
-  </script>
-</body>
-</html>
+      <h2>6. Verify for Yourself (
