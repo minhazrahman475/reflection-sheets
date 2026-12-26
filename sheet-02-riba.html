@@ -506,4 +506,36 @@
       "3:130": {
         title: "Surah Ali 'Imran (3:130) — Stage 3",
         en: "The first direct command in Madinah, targeting the most visible harm of the time—doubling and multiplying a debt whenever a struggling borrower could not pay on time.",
-        bn: "এটিই ছিল মদীনায় প্রথম সরাসরি নিষেধাজ্ঞা—যাতে বলা হয়েছে, অসহায় ঋণগ্রহীতার ওপর চক্রবৃদ্ধি হারে (দ্বিগুণ ও বহুগুণ করে) সুদের বোঝা চাপিয়ে সম্পদ ভোগ করা যাবে না।
+        bn: "এটিই ছিল মদীনায় প্রথম সরাসরি নিষেধাজ্ঞা—যাতে বলা হয়েছে, অসহায় ঋণগ্রহীতার ওপর চক্রবৃদ্ধি হারে (দ্বিগুণ ও বহুগুণ করে) সুদের বোঝা চাপিয়ে সম্পদ ভোগ করা যাবে না।",
+        url: "https://quran.com/3/130"
+      },
+      "2:275-279": {
+        title: "Surah Al-Baqarah (2:275–279) — Stage 4",
+        en: "The final, comprehensive ruling. It draws a sharp line between real trade (shared risk and effort) and interest (guaranteed profit regardless of loss). Believers are commanded to drop remaining interest claims and keep only their original principal.",
+        bn: "এটি সুদ বিষয়ে চূড়ান্ত ও পূর্ণাঙ্গ বিধান—এখানে প্রকৃত ব্যবসা (হালাল) ও সুদ (হারাম)-এর মধ্যে স্পষ্ট পার্থক্য টানা হয়েছে এবং বকেয়া সব সুদ ছেড়ে দিয়ে কেবল আসল মূলধন ফেরত নেওয়ার নির্দেশ দেওয়া হয়েছে, যাতে কেউ কারো ওপর জুলুম না করে।",
+        url: "https://quran.com/2/275-279"
+      },
+      "2:280-281": {
+        title: "Surah Al-Baqarah (2:280–281) — Mercy & Accountability",
+        en: "Balances the firmness of the law with deep compassion and ultimate accountability: if a debtor is in genuine hardship, grant them extra time—or forgive the debt as charity. It closes by reminding believers of the Day they return to Allah, when every soul is repaid in full without being wronged.",
+        bn: "যদি ঋণগ্রহীতা প্রকৃত কষ্টে থাকে, তবে সচ্ছলতা আসা পর্যন্ত তাকে সময় দাও—আর সাদকা হিসেবে মাফ করে দেওয়া আরও উত্তম। শেষে স্মরণ করিয়ে দেওয়া হয়েছে সেই দিনের কথা, যেদিন সবাইকে আল্লাহর কাছে ফিরিয়ে নেওয়া হবে এবং কারো ওপর কোনো জুলুম ছাড়াই প্রত্যেকের কর্মের পূর্ণ প্রতিদান দেওয়া হবে।",
+        url: "https://quran.com/2/280-281"
+      }
+    };
+
+    function openRef(key) {
+      const item = refData[key];
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalTextEn').textContent = item.en;
+      document.getElementById('modalTextBn').textContent = item.bn;
+      document.getElementById('modalExternal').href = item.url;
+      document.getElementById('refModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('refModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
