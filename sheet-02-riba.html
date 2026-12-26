@@ -6,7 +6,7 @@
   <title>Reflection Sheet #2 — Wealth, Debt & Interest (Riba)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FAF8F5;
@@ -60,3 +60,236 @@
     header { text-align: center; margin-bottom: 32px; }
     .eyebrow {
       font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.2rem);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .quiet-note {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bilingual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    body.mode-en .bilingual { grid-template-columns: 1fr; }
+    body.mode-bn .bilingual { grid-template-columns: 1fr; }
+    body.mode-en .lang-bn { display: none; }
+    body.mode-bn .lang-en { display: none; }
+    .lang-bn { font-family: 'Noto Sans Bengali', sans-serif; }
+    .verse-callout {
+      text-align: center;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .verse-ref {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .verse-btn {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 8px 18px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .verse-btn:hover { opacity: 0.92; }
+    .questions ol { padding-left: 20px; }
+    .questions li { margin-bottom: 14px; }
+    .bn-sub { display: block; color: var(--muted); font-family: 'Noto Sans Bengali', sans-serif; margin-top: 4px; font-size: 0.96rem; }
+    .ref-list { list-style: none; display: grid; gap: 10px; }
+    .ref-list a {
+      display: block;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      background: #FAF8F5;
+    }
+    .ref-list a:hover { border-color: var(--accent); background: #F3EFE8; }
+    .ref-list span { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 700px) {
+      .bilingual { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar { display: none; }
+      section { border: none; padding: 14px 0; break-inside: avoid; }
+      .verse-callout { background: #FAF8F5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="index.html" class="back-link">← Back to All Reflection Sheets</a>
+      <div class="controls">
+        <button class="btn active" id="btn-both" onclick="setMode('both')">Both</button>
+        <button class="btn" id="btn-en" onclick="setMode('en')">English</button>
+        <button class="btn" id="btn-bn" onclick="setMode('bn')">বাংলা</button>
+        <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="eyebrow">Reflection Sheet #2 · Printable &amp; Digital Reference Edition</div>
+      <h1>Wealth, Debt &amp; Interest (Riba)</h1>
+      <p class="quiet-note">
+        This page is meant to be read slowly and discussed with someone you trust. You don’t have to take any claim here at face value—every principle and historical shift below has a direct reference link at the bottom so you can verify it yourself.
+      </p>
+    </header>
+
+    <section>
+      <h2>1. What We See Today | আমরা আজ যা দেখি</h2>
+      <div class="bilingual">
+        <div class="lang-en">
+          <p>Today, nearly every major milestone—buying a home, funding an education, or launching a business—runs on interest-bearing debt. Lenders guarantee themselves a fixed return regardless of whether the borrower succeeds or suffers a loss. When hard times hit, compounding interest multiplies the burden, quietly transferring wealth from struggling households to large financial institutions.</p>
+        </div>
+        <div class="lang-bn">
+          <p>আজ জীবনের প্রায় প্রতিটি বড় পদক্ষেপ—বাড়ি কেনা, পড়াশোনা বা ব্যবসা শুরু করা—সুদভিত্তিক ঋণের ওপর নির্ভরশীল। ঋণগ্রহীতা লাভবান হোক বা ক্ষতির মুখে পড়ুক, ঋণদাতা সবসময় একটি নির্দিষ্ট মুনাফা নিশ্চিত করে নেয়। আর কঠিন সময়ে চক্রবৃদ্ধি সুদ সেই বোঝাকে বহুগুণ বাড়িয়ে দেয়, ফলে সাধারণ মানুষের সম্পদ নীরবে বড় আর্থিক প্রতিষ্ঠানের দিকে চলে যায়।</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. The Law of Allah (Summary &amp; Source) | আল্লাহর বিধান (সারসংক্ষেপ ও মূল সূত্র)</h2>
+      <div class="verse-callout">
+        <div class="verse-ref">Surah Al-Baqarah (2:275–279) · সূরা আল-বাকারা (২:২৭৫–২৭৯)</div>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">
+          Read the complete original Arabic text, word-for-word translation, audio recitation, and classical Tafsir directly:
+        </p>
+        <a href="https://quran.com/2/275-279" target="_blank" rel="noopener" class="verse-btn">Open Surah Al-Baqarah 2:275–279 on Quran.com →</a>
+      </div>
+      <div class="bilingual">
+        <div class="lang-en">
+          <p><strong>Key Principle (2:275):</strong> People often treat interest like ordinary business profit, yet the Quran draws a sharp moral line: real trade is permitted, while <em>Riba</em> (usury/interest) is strictly forbidden.</p>
+          <p style="margin-top:10px;"><strong>Loss vs. Growth (2:276–277):</strong> Interest appears to grow wealth on paper, yet it erodes genuine blessing and social trust. By contrast, charity, faith, and righteous deeds bring lasting growth and inner peace.</p>
+          <p style="margin-top:10px;"><strong>Ending Exploitation (2:278–279):</strong> Believers are commanded to leave behind any remaining interest claims. If they do, they remain entitled only to their original principal—neither wronging the borrower nor being wronged themselves.</p>
+        </div>
+        <div class="lang-bn">
+          <p><strong>মূল নীতি (২:২৭৫):</strong> অনেকেই সুদকে সাধারণ ব্যবসার লাভের মতো মনে করে, কিন্তু কুরআন এখানে স্পষ্ট পার্থক্য টেনেছে: প্রকৃত ব্যবসা বা বেচাকেনা হালাল, আর <em>রিবা</em> (সুদ) কঠোরভাবে হারাম।</p>
+          <p style="margin-top:10px;"><strong>ক্ষয় বনাম বরকত (২:২৭৬–২৭৭):</strong> সুদ কাগজে-কলমে সম্পদ বাড়াচ্ছে বলে মনে হলেও এটি প্রকৃত বরকত ও সামাজিক আস্থা নষ্ট করে। বিপরীতে, দান-সদকা ও সৎকর্ম স্থায়ী সমৃদ্ধি ও মানসিক প্রশান্তি আনে।</p>
+          <p style="margin-top:10px;"><strong>শোষণের অবসান (২:২৭৮–২৭৯):</strong> ঈমানদারদের নির্দেশ দেওয়া হয়েছে যে কোনো বকেয়া সুদ ছেড়ে দিতে। এতে তারা কেবল তাদের আসল মূলধনই ফেরত পাবে—যাতে কেউ কারো ওপর জুলুম না করে এবং নিজেরাও জুলুমের শিকার না হয়।</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. How We Drifted | আমরা কীভাবে সরে এলাম</h2>
+      <div class="bilingual">
+        <div class="lang-en">
+          <p>Historically, the prohibition of interest was not unique to Islam—ancient philosophers, Judaism, and medieval Christian Europe all condemned usury as a moral wrong against the vulnerable. During the rise of European merchant banking and colonial expansion between the 16th and 19th centuries, laws against charging interest were gradually relaxed and replaced by modern credit systems. Eventually, fixed-interest lending became the backbone of global finance.</p>
+        </div>
+        <div class="lang-bn">
+          <p>ঐতিহাসিকভাবে সুদের নিষেধাজ্ঞা শুধু ইসলামের একক বিষয় ছিল না—প্রাচীন দার্শনিক, ইহুদি ধর্ম এবং মধ্যযুগীয় খ্রিস্টান ইউরোপেও অসহায় মানুষের ওপর সুদ চাপানোকে অনৈতিক মনে করা হতো। ১৬ থেকে ১৯ শতকের মধ্যে ইউরোপীয় বাণিজ্যিক ব্যাংকিং ও উপনিবেশবাদের বিস্তারের সাথে সাথে সুদবিরোধী আইনগুলো ধীরে ধীরে শিথিল করে আধুনিক ঋণব্যবস্থা চালু করা হয়। এভাবেই নির্দিষ্ট সুদে ঋণ দেওয়া বিশ্ব অর্থনীতির মূল ভিত্তি হয়ে ওঠে।</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="questions">
+      <h2>4. Two Questions for Reflection | ভাবনার জন্য দুটি প্রশ্ন</h2>
+      <ol>
+        <li>
+          If both the lender and borrower share real profit and real loss in a partnership, how does that change how carefully money is invested—and how people treat each other during hard times?
+          <span class="bn-sub">যদি ঋণদাতা ও গ্রহীতা উভয়েই প্রকৃত লাভ ও লোকসানের অংশীদার হয়, তবে বিনিয়োগের দায়িত্বশীলতা এবং কঠিন সময়ে মানুষের পারস্পরিক আচরণ কীভাবে বদলে যেত?</span>
+        </li>
+        <li>
+          Why do we often see a home mortgage or business loan with fixed interest as "normal growth," while forgetting that the borrower carries 100% of the risk?
+          <span class="bn-sub">আমরা কেন নির্দিষ্ট সুদের ঋণকে "স্বাভাবিক উন্নতি" হিসেবে দেখি, অথচ ভুলে যাই যে এর শতভাগ ঝুঁকি একাই ঋণগ্রহীতাকে বহন করতে হয়?</span>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>5. Verify for Yourself (References &amp; Links) | নিজেই যাচাই করুন (তথ্যসূত্র)</h2>
+      <ul class="ref-list">
+        <li>
+          <a href="https://quran.com/2/275-279" target="_blank" rel="noopener">
+            Quran.com — Surah Al-Baqarah 2:275–279
+            <span>Read the complete Arabic verses, translations, Tafsir, and audio recitation.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/riba" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — Riba
+            <span>Overview of the prohibition of interest and usury in Islamic law and economics.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/usury" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — Usury (Historical Overview)
+            <span>How ancient traditions and medieval Europe prohibited interest before modern banking emerged.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.britannica.com/topic/Islamic-banking" target="_blank" rel="noopener">
+            Encyclopaedia Britannica — Islamic Banking &amp; Finance
+            <span>Modern overview of profit-and-loss sharing and asset-backed alternatives to interest.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="index.html" class="back-link">← Back to All Reflection Sheets</a>
+      <p style="margin-top: 10px;">Read slowly. Share quietly.</p>
+    </footer>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      document.body.classList.remove('mode-en', 'mode-bn');
+      if (mode === 'en') document.body.classList.add('mode-en');
+      if (mode === 'bn') document.body.classList.add('mode-bn');
+      document.getElementById('btn-both').classList.toggle('active', mode === 'both');
+      document.getElementById('btn-en').classList.toggle('active', mode === 'en');
+      document.getElementById('btn-bn').classList.toggle('active', mode === 'bn');
+    }
+  </script>
+</body>
+</html>
