@@ -16,13 +16,14 @@
       --primary: #1E3A2F;
       --accent: #B08D57;
       --border: #E5E0D8;
+      --soft: #F5F1EA;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg);
       color: var(--text);
       font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
-      line-height: 1.75;
+      line-height: 1.72;
       padding: 24px 16px 72px;
     }
     .container { max-width: 840px; margin: 0 auto; }
@@ -57,7 +58,7 @@
     .btn:hover { background: #F3EFE8; }
     .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    header { text-align: center; margin-bottom: 32px; }
+    header { text-align: center; margin-bottom: 30px; }
     .eyebrow {
       font-size: 0.78rem;
       letter-spacing: 0.14em;
@@ -84,69 +85,107 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 24px 26px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     h2 {
       font-family: 'Lora', serif;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: var(--primary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
     .bilingual {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 22px;
     }
     body.mode-en .bilingual { grid-template-columns: 1fr; }
     body.mode-bn .bilingual { grid-template-columns: 1fr; }
     body.mode-en .lang-bn { display: none; }
     body.mode-bn .lang-en { display: none; }
     .lang-bn { font-family: 'Noto Sans Bengali', sans-serif; }
-    .verse-callout {
-      text-align: center;
+    .stage-card {
       background: #FAF8F5;
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: 8px;
-      padding: 18px 20px;
-      margin-bottom: 22px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    .stage-card.mercy {
+      border-left-color: var(--primary);
+      background: var(--soft);
+      margin-bottom: 0;
+    }
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
     }
     .verse-ref {
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       color: var(--accent);
       font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
+      letter-spacing: 0.03em;
     }
-    .verse-btn {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 8px 18px;
-      background: var(--primary);
-      color: #fff;
+    .stage-card.mercy .verse-ref { color: var(--primary); }
+    .verse-link {
+      font-size: 0.8rem;
+      color: var(--primary);
       text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.86rem;
       font-weight: 500;
     }
-    .verse-btn:hover { opacity: 0.92; }
+    .verse-link:hover { text-decoration: underline; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #FAF8F5; border-bottom: 2px solid var(--border); }
+    .example-box {
+      background: #FAF8F5;
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.91rem;
+    }
+    .example-box strong { color: var(--primary); }
     .questions ol { padding-left: 20px; }
     .questions li { margin-bottom: 14px; }
-    .bn-sub { display: block; color: var(--muted); font-family: 'Noto Sans Bengali', sans-serif; margin-top: 4px; font-size: 0.96rem; }
+    .bn-sub { display: block; color: var(--muted); font-family: 'Noto Sans Bengali', sans-serif; margin-top: 4px; font-size: 0.94rem; }
+    .small-step {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--soft);
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
     .ref-list { list-style: none; display: grid; gap: 10px; }
     .ref-list a {
       display: block;
-      padding: 12px 16px;
+      padding: 11px 15px;
       border: 1px solid var(--border);
       border-radius: 8px;
       text-decoration: none;
       color: var(--primary);
       font-weight: 500;
       background: #FAF8F5;
+      font-size: 0.93rem;
     }
     .ref-list a:hover { border-color: var(--accent); background: #F3EFE8; }
-    .ref-list span { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    .ref-list span { display: block; font-size: 0.81rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
     footer {
       text-align: center;
       margin-top: 32px;
@@ -154,13 +193,14 @@
       color: var(--muted);
     }
     @media (max-width: 700px) {
-      .bilingual { grid-template-columns: 1fr; gap: 16px; }
+      .bilingual { grid-template-columns: 1fr; gap: 14px; }
+      section { padding: 20px 18px; }
     }
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #fff; padding: 0; font-size: 11pt; }
       .topbar { display: none; }
-      section { border: none; padding: 14px 0; break-inside: avoid; }
-      .verse-callout { background: #FAF8F5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      section { border: none; padding: 10px 0; margin-bottom: 12px; break-inside: avoid; }
+      .stage-card, .example-box, .small-step { background: #FAF8F5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -180,96 +220,186 @@
       <div class="eyebrow">Reflection Sheet #2 · Printable &amp; Digital Reference Edition</div>
       <h1>Wealth, Debt &amp; Interest (Riba)</h1>
       <p class="quiet-note">
-        This page is meant to be read slowly and discussed with someone you trust. You don’t have to take any claim here at face value—every principle and historical shift below has a direct reference link at the bottom so you can verify it yourself.
+        One of the quietest yet deepest trials of our time. Read slowly, verify every source below, and reflect without guilt—awareness is always the first step.
       </p>
     </header>
 
+    <!-- 1. OBSERVATION -->
     <section>
       <h2>1. What We See Today | আমরা আজ যা দেখি</h2>
       <div class="bilingual">
         <div class="lang-en">
-          <p>Today, nearly every major milestone—buying a home, funding an education, or launching a business—runs on interest-bearing debt. Lenders guarantee themselves a fixed return regardless of whether the borrower succeeds or suffers a loss. When hard times hit, compounding interest multiplies the burden, quietly transferring wealth from struggling households to large financial institutions.</p>
+          <p>Today, nearly every major milestone—buying a home, funding an education, or starting a business—runs on interest-bearing debt. Lenders guarantee themselves a fixed return regardless of whether the borrower succeeds or suffers a loss. When hard times hit, compounding interest multiplies the burden, quietly transferring wealth from struggling households to large institutions.</p>
         </div>
         <div class="lang-bn">
-          <p>আজ জীবনের প্রায় প্রতিটি বড় পদক্ষেপ—বাড়ি কেনা, পড়াশোনা বা ব্যবসা শুরু করা—সুদভিত্তিক ঋণের ওপর নির্ভরশীল। ঋণগ্রহীতা লাভবান হোক বা ক্ষতির মুখে পড়ুক, ঋণদাতা সবসময় একটি নির্দিষ্ট মুনাফা নিশ্চিত করে নেয়। আর কঠিন সময়ে চক্রবৃদ্ধি সুদ সেই বোঝাকে বহুগুণ বাড়িয়ে দেয়, ফলে সাধারণ মানুষের সম্পদ নীরবে বড় আর্থিক প্রতিষ্ঠানের দিকে চলে যায়।</p>
+          <p>আজ জীবনের প্রায় প্রতিটি বড় পদক্ষেপ—বাড়ি কেনা, পড়াশোনা বা ব্যবসা শুরু করা—সুদভিত্তিক ঋণের ওপর নির্ভরশীল। ঋণগ্রহীতা লাভবান হোক বা ক্ষতির মুখে পড়ুক, ঋণদাতা সবসময় একটি নির্দিষ্ট মুনাফা নিশ্চিত করে নেয়। কঠিন সময়ে চক্রবৃদ্ধি সুদ সেই বোঝা বহুগুণ বাড়িয়ে দেয়, ফলে সাধারণ মানুষের সম্পদ নীরবে বড় প্রতিষ্ঠানের দিকে চলে যায়।</p>
         </div>
       </div>
     </section>
 
+    <!-- 2. FOUR QURANIC STAGES + MERCY -->
     <section>
-      <h2>2. The Law of Allah (Summary &amp; Source) | আল্লাহর বিধান (সারসংক্ষেপ ও মূল সূত্র)</h2>
-      <div class="verse-callout">
-        <div class="verse-ref">Surah Al-Baqarah (2:275–279) · সূরা আল-বাকারা (২:২৭৫–২৭৯)</div>
-        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">
-          Read the complete original Arabic text, word-for-word translation, audio recitation, and classical Tafsir directly:
-        </p>
-        <a href="https://quran.com/2/275-279" target="_blank" rel="noopener" class="verse-btn">Open Surah Al-Baqarah 2:275–279 on Quran.com →</a>
+      <h2>2. All Four Quranic Passages on Riba | কুরআনে রিবা সম্পর্কিত চারটি পর্যায়</h2>
+      <p style="color: var(--muted); margin-bottom: 16px; font-size: 0.92rem;">
+        Notice how the Quran did not ban interest overnight. It transformed hearts first, cited history, stopped compounding harm, and finally gave the complete ruling balanced with mercy.
+      </p>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="verse-ref">Stage 1 · Surah Ar-Rum (30:39) — Spiritual Reality</span>
+          <a href="https://quran.com/30/39" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+        </div>
+        <div class="bilingual">
+          <div class="lang-en"><p>Wealth lent to grow at others’ expense brings no true increase with Allah; sincere charity multiplies far beyond its face value.</p></div>
+          <div class="lang-bn"><p>অন্যের সম্পদ থেকে বাড়তি নেওয়ার উদ্দেশ্যে দেওয়া সম্পদ আল্লাহর কাছে বাড়ে না; বরং আন্তরিক দান প্রকৃতপক্ষে বহুগুণ বৃদ্ধি পায়।</p></div>
+        </div>
       </div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="verse-ref">Stage 2 · Surah An-Nisa (4:161) — Historical Warning</span>
+          <a href="https://quran.com/4/161" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+        </div>
+        <div class="bilingual">
+          <div class="lang-en"><p>Earlier nations were also strictly forbidden from taking interest and consuming wealth unjustly—this is a timeless moral law, not a new rule.</p></div>
+          <div class="lang-bn"><p>পূর্ববর্তী জাতিগুলোর জন্যও সুদ গ্রহণ এবং অন্যায়ভাবে অন্যের সম্পদ ভোগ করা নিষিদ্ধ ছিল—এটি সব যুগের জন্যই একটি চিরন্তন নৈতিক বিধান।</p></div>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="verse-ref">Stage 3 · Surah Ali ‘Imran (3:130) — Stopping Compounding Harm</span>
+          <a href="https://quran.com/3/130" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+        </div>
+        <div class="bilingual">
+          <div class="lang-en"><p>A direct command to stop consuming interest that doubles and multiplies—protecting struggling borrowers from endless debt spirals.</p></div>
+          <div class="lang-bn"><p>দ্বিগুণ ও বহুগুণ করে (চক্রবৃদ্ধি হারে) সুদ খাওয়া বন্ধ করার সরাসরি নির্দেশ—যাতে অসহায় ঋণগ্রহীতা আজীবনের ঋণের ফাঁদে না পড়ে।</p></div>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <span class="verse-ref">Stage 4 · Surah Al-Baqarah (2:275–279) — The Final Ruling</span>
+          <a href="https://quran.com/2/275-279" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+        </div>
+        <div class="bilingual">
+          <div class="lang-en"><p>Real trade is permitted while interest is strictly forbidden. Remaining interest claims must be dropped so lenders take back only their principal—neither wronging nor being wronged.</p></div>
+          <div class="lang-bn"><p>প্রকৃত ব্যবসা হালাল ও সুদ হারাম। বকেয়া সব সুদ ছেড়ে দিয়ে কেবল আসল মূলধন ফেরত নেওয়ার চূড়ান্ত নির্দেশ—যাতে কেউ কারো ওপর জুলুম না করে।</p></div>
+        </div>
+      </div>
+
+      <div class="stage-card mercy">
+        <div class="stage-header">
+          <span class="verse-ref">The Mercy Principle · Surah Al-Baqarah (2:280)</span>
+          <a href="https://quran.com/2/280" target="_blank" rel="noopener" class="verse-link">Read on Quran.com →</a>
+        </div>
+        <div class="bilingual">
+          <div class="lang-en"><p>If a debtor is in real hardship, grant them extra time until things ease—and forgiving the debt as charity is even better.</p></div>
+          <div class="lang-bn"><p>যদি ঋণগ্রহীতা প্রকৃত কষ্টে থাকে, তবে সচ্ছলতা আসা পর্যন্ত তাকে সময় দাও—আর সাদকা হিসেবে মাফ করে দেওয়া আরও উত্তম।</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRADE VS RIBA -->
+    <section>
+      <h2>3. Trade (Bay‘) vs. Riba — The Core Distinction | ব্যবসা বনাম সুদ</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="color: var(--primary);">Trade (Bay‘) · প্রকৃত ব্যবসা</th>
+              <th style="color: #7C2D12;">Riba (Interest) · সুদ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Built on <strong>real goods, effort, and shared risk</strong>.<br><span class="bn-sub">প্রকৃত পণ্য, শ্রম ও ঝুঁকি ভাগাভাগির ওপর ভিত্তি করে গড়ে ওঠে।</span></td>
+              <td><strong>Guaranteed return without effort</strong> or risk to the lender.<br><span class="bn-sub">কোনো শ্রম বা প্রকৃত ঝুঁকি ছাড়াই ঋণদাতার জন্য নিশ্চিত মুনাফা।</span></td>
+            </tr>
+            <tr>
+              <td>Raises capital via partnerships (<em>Mudarabah / Musharakah</em>).<br><span class="bn-sub">অংশীদারিত্বের (মুদারাবা / মুশারাকা) মাধ্যমে মূলধন গঠন হয়।</span></td>
+              <td>Uses interest-bearing debt—forbidden regardless of how low the rate is.<br><span class="bn-sub">সুদের হার কম বা বেশি যাই হোক, ঋণের ওপর অতিরিক্ত অর্থ আদায় হয়।</span></td>
+            </tr>
+            <tr>
+              <td>Creates real value and strengthens fair local markets.<br><span class="bn-sub">প্রকৃত মূল্য সৃষ্টি করে এবং ন্যায়সংগত বাজার গড়ে তোলে।</span></td>
+              <td>Transfers wealth from struggling borrowers to lenders.<br><span class="bn-sub">কঠিন সময়ে ঋণগ্রহীতার কাছ থেকে সম্পদ ঋণদাতার দিকে চলে যায়।</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="example-box">
+        <strong>A Quick Everyday Example:</strong> Suppose two people fund a small shop together. In a <em>profit-and-loss partnership</em>, if a bad year cuts sales in half, both share the setback and recover together. With an <em>interest-based loan</em>, the lender still demands the full principal <strong>plus</strong> interest—even if the shop closes.
+      </div>
+    </section>
+
+    <!-- 4. HISTORICAL DRIFT & PRACTICAL REALITY -->
+    <section>
+      <h2>4. How We Drifted &amp; Practical Reality Today | ইতিহাস ও আজকের বাস্তবতা</h2>
       <div class="bilingual">
         <div class="lang-en">
-          <p><strong>Key Principle (2:275):</strong> People often treat interest like ordinary business profit, yet the Quran draws a sharp moral line: real trade is permitted, while <em>Riba</em> (usury/interest) is strictly forbidden.</p>
-          <p style="margin-top:10px;"><strong>Loss vs. Growth (2:276–277):</strong> Interest appears to grow wealth on paper, yet it erodes genuine blessing and social trust. By contrast, charity, faith, and righteous deeds bring lasting growth and inner peace.</p>
-          <p style="margin-top:10px;"><strong>Ending Exploitation (2:278–279):</strong> Believers are commanded to leave behind any remaining interest claims. If they do, they remain entitled only to their original principal—neither wronging the borrower nor being wronged themselves.</p>
+          <p><strong>Historical Drift:</strong> Prohibiting interest was not unique to Islam—ancient thinkers, Judaism, and medieval Christian Europe all condemned usury. Between the 16th and 19th centuries, European merchant banking and colonial expansion gradually replaced anti-usury laws with modern credit systems.</p>
+          <p style="margin-top:10px;"><strong>Contemporary Perspective:</strong> Scholars like <em>Imran N. Hosein</em> also point out that modern fiat currency created as debt steadily loses purchasing power through inflation, quietly eroding workers’ savings. Rather than waiting for global systems to change, practical steps start at home: avoiding unnecessary consumer debt, holding real productive assets (land, tools, or precious metals), and favoring direct local trade.</p>
         </div>
         <div class="lang-bn">
-          <p><strong>মূল নীতি (২:২৭৫):</strong> অনেকেই সুদকে সাধারণ ব্যবসার লাভের মতো মনে করে, কিন্তু কুরআন এখানে স্পষ্ট পার্থক্য টেনেছে: প্রকৃত ব্যবসা বা বেচাকেনা হালাল, আর <em>রিবা</em> (সুদ) কঠোরভাবে হারাম।</p>
-          <p style="margin-top:10px;"><strong>ক্ষয় বনাম বরকত (২:২৭৬–২৭৭):</strong> সুদ কাগজে-কলমে সম্পদ বাড়াচ্ছে বলে মনে হলেও এটি প্রকৃত বরকত ও সামাজিক আস্থা নষ্ট করে। বিপরীতে, দান-সদকা ও সৎকর্ম স্থায়ী সমৃদ্ধি ও মানসিক প্রশান্তি আনে।</p>
-          <p style="margin-top:10px;"><strong>শোষণের অবসান (২:২৭৮–২৭৯):</strong> ঈমানদারদের নির্দেশ দেওয়া হয়েছে যে কোনো বকেয়া সুদ ছেড়ে দিতে। এতে তারা কেবল তাদের আসল মূলধনই ফেরত পাবে—যাতে কেউ কারো ওপর জুলুম না করে এবং নিজেরাও জুলুমের শিকার না হয়।</p>
+          <p><strong>ঐতিহাসিক পরিবর্তন:</strong> সুদের নিষেধাজ্ঞা শুধু ইসলামের একক বিষয় ছিল না—প্রাচীন দার্শনিক, ইহুদি ধর্ম ও মধ্যযুগীয় খ্রিস্টান ইউরোপেও সুদকে অনৈতিক মনে করা হতো। ১৬ থেকে ১৯ শতকের মধ্যে ইউরোপীয় ব্যাংকিং ও উপনিবেশবাদের বিস্তারের সাথে সাথে সুদবিরোধী আইন শিথিল করে আধুনিক ঋণব্যবস্থা চালু হয়।</p>
+          <p style="margin-top:10px;"><strong>আজকের বাস্তবতা:</strong> <em>ইমরান এন. হোসেন</em>-এর মতো আলোচকেরা মনে করিয়ে দেন যে ঋণভিত্তিক কাগুজে মুদ্রার ক্রয়ক্ষমতা মুদ্রাস্ফীতির কারণে ক্রমাগত কমে যায়। বিশ্বব্যবস্থা বদলানোর অপেক্ষা না করে নিজের পরিবার থেকে ছোট পদক্ষেপ নেওয়া সম্ভব: অপ্রয়োজনীয় ঋণ এড়িয়ে চলা, বাস্তব সম্পদে (জমি, কাজের উপকরণ বা স্বর্ণ) সঞ্চয় রাখা এবং স্থানীয়ভাবে সরাসরি বেচাকেনা করা।</p>
         </div>
       </div>
+      <p style="font-size: 0.82rem; color: var(--muted); margin-top: 12px; font-style: italic;">
+        Note: Views on modern fiat currency and monetary strategy are interpretive perspectives from contemporary lecturers and can be compared alongside mainstream Islamic finance scholarship.
+      </p>
     </section>
 
-    <section>
-      <h2>3. How We Drifted | আমরা কীভাবে সরে এলাম</h2>
-      <div class="bilingual">
-        <div class="lang-en">
-          <p>Historically, the prohibition of interest was not unique to Islam—ancient philosophers, Judaism, and medieval Christian Europe all condemned usury as a moral wrong against the vulnerable. During the rise of European merchant banking and colonial expansion between the 16th and 19th centuries, laws against charging interest were gradually relaxed and replaced by modern credit systems. Eventually, fixed-interest lending became the backbone of global finance.</p>
-        </div>
-        <div class="lang-bn">
-          <p>ঐতিহাসিকভাবে সুদের নিষেধাজ্ঞা শুধু ইসলামের একক বিষয় ছিল না—প্রাচীন দার্শনিক, ইহুদি ধর্ম এবং মধ্যযুগীয় খ্রিস্টান ইউরোপেও অসহায় মানুষের ওপর সুদ চাপানোকে অনৈতিক মনে করা হতো। ১৬ থেকে ১৯ শতকের মধ্যে ইউরোপীয় বাণিজ্যিক ব্যাংকিং ও উপনিবেশবাদের বিস্তারের সাথে সাথে সুদবিরোধী আইনগুলো ধীরে ধীরে শিথিল করে আধুনিক ঋণব্যবস্থা চালু করা হয়। এভাবেই নির্দিষ্ট সুদে ঋণ দেওয়া বিশ্ব অর্থনীতির মূল ভিত্তি হয়ে ওঠে।</p>
-        </div>
-      </div>
-    </section>
-
+    <!-- 5. REFLECTION QUESTIONS -->
     <section class="questions">
-      <h2>4. Two Questions for Reflection | ভাবনার জন্য দুটি প্রশ্ন</h2>
+      <h2>5. Questions for Reflection | ভাবনার জন্য প্রশ্ন</h2>
       <ol>
         <li>
-          If both the lender and borrower share real profit and real loss in a partnership, how does that change how carefully money is invested—and how people treat each other during hard times?
-          <span class="bn-sub">যদি ঋণদাতা ও গ্রহীতা উভয়েই প্রকৃত লাভ ও লোকসানের অংশীদার হয়, তবে বিনিয়োগের দায়িত্বশীলতা এবং কঠিন সময়ে মানুষের পারস্পরিক আচরণ কীভাবে বদলে যেত?</span>
+          Why do you think the Quran took <strong>four gradual stages</strong> to address <em>Riba</em> instead of banning it in a single verse on day one?
+          <span class="bn-sub">আপনার কী মনে হয়, কুরআন কেন প্রথম দিনেই এক আয়াতে সুদ নিষিদ্ধ না করে চারটি ধাপে মানুষের চিন্তাভাবনা বদলেছে?</span>
         </li>
         <li>
-          Why do we often see a home mortgage or business loan with fixed interest as "normal growth," while forgetting that the borrower carries 100% of the risk?
-          <span class="bn-sub">আমরা কেন নির্দিষ্ট সুদের ঋণকে "স্বাভাবিক উন্নতি" হিসেবে দেখি, অথচ ভুলে যাই যে এর শতভাগ ঝুঁকি একাই ঋণগ্রহীতাকে বহন করতে হয়?</span>
+          How does a <strong>guaranteed fixed return</strong> (with zero shared risk) quietly change our compassion and sense of responsibility toward one another?
+          <span class="bn-sub">কোনো ঝুঁকি ছাড়া নিশ্চিত মুনাফার মানসিকতা কীভাবে আমাদের পারস্পরিক সহমর্মিতা ও দায়িত্ববোধকে নীরবে বদলে দেয়?</span>
         </li>
       </ol>
+      <div class="small-step">
+        <strong>One Small Step (একটি ছোট পদক্ষেপ):</strong> Living in a modern economy makes instant perfection difficult. What is <em>one realistic step</em> you or your family could take this month to move slightly closer to asset-based trade or away from unnecessary debt?
+      </div>
     </section>
 
+    <!-- 6. VERIFY FOR YOURSELF -->
     <section>
-      <h2>5. Verify for Yourself (References &amp; Links) | নিজেই যাচাই করুন (তথ্যসূত্র)</h2>
+      <h2>6. Verify for Yourself (References &amp; Links) | নিজেই যাচাই করুন</h2>
       <ul class="ref-list">
         <li>
           <a href="https://quran.com/2/275-279" target="_blank" rel="noopener">
-            Quran.com — Surah Al-Baqarah 2:275–279
-            <span>Read the complete Arabic verses, translations, Tafsir, and audio recitation.</span>
+            Quran.com — Surah Al-Baqarah 2:275–279 &amp; 2:280
+            <span>Complete Arabic, translations, Tafsir, and audio recitation.</span>
           </a>
         </li>
         <li>
           <a href="https://www.britannica.com/topic/riba" target="_blank" rel="noopener">
             Encyclopaedia Britannica — Riba
-            <span>Overview of the prohibition of interest and usury in Islamic law and economics.</span>
+            <span>Overview of the prohibition of interest in Islamic law and economics.</span>
           </a>
         </li>
         <li>
           <a href="https://www.britannica.com/topic/usury" target="_blank" rel="noopener">
             Encyclopaedia Britannica — Usury (Historical Overview)
-            <span>How ancient traditions and medieval Europe prohibited interest before modern banking emerged.</span>
+            <span>How ancient traditions and medieval Europe prohibited interest before modern banking.</span>
           </a>
         </li>
         <li>
           <a href="https://www.britannica.com/topic/Islamic-banking" target="_blank" rel="noopener">
             Encyclopaedia Britannica — Islamic Banking &amp; Finance
-            <span>Modern overview of profit-and-loss sharing and asset-backed alternatives to interest.</span>
+            <span>Modern overview of profit-and-loss sharing and asset-backed alternatives.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=rRAcU48y04k" target="_blank" rel="noopener">
+            Lecture — The Prohibition of Riba (Interest) by Sh Imran Hosein
+            <span>Detailed explanation distinguishing genuine trade (Bay‘) from Riba and modern currency.</span>
           </a>
         </li>
       </ul>
@@ -277,7 +407,7 @@
 
     <footer>
       <a href="index.html" class="back-link">← Back to All Reflection Sheets</a>
-      <p style="margin-top: 10px;">Read slowly. Share quietly.</p>
+      <p style="margin-top: 10px;">Read slowly. Verify the sources. Share quietly.</p>
     </footer>
   </div>
 
